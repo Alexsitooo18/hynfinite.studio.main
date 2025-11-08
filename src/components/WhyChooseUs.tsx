@@ -1,6 +1,9 @@
+import { useState, useEffect } from "react";
 import { Sparkles, Zap, TrendingUp } from "lucide-react";
 
 const WhyChooseUs = () => {
+  const [expandedCard, setExpandedCard] = useState<number | null>(null);
+
   const pillars = [
     {
       icon: Sparkles,
@@ -18,6 +21,15 @@ const WhyChooseUs = () => {
       description: "Landings que crecen con tu marca.",
     }
   ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setExpandedCard(null);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <section id="why-choose-us" className="py-20 relative overflow-hidden bg-deep-space">
@@ -40,8 +52,10 @@ const WhyChooseUs = () => {
           {pillars.map((pillar, index) => (
             <div
               key={index}
-              className="flip-card-container"
+              className={`flip-card-container ${expandedCard === index ? "expanded" : ""}`}
               style={{ animationDelay: `${index * 0.2}s` }}
+              onMouseEnter={() => setExpandedCard(index)}
+              onMouseLeave={() => setExpandedCard(null)}
             >
               <div className="flip-card">
                 {/* Face 1 - Icon and Title (always visible with low opacity) */}
@@ -53,7 +67,7 @@ const WhyChooseUs = () => {
                     </h3>
                   </div>
                 </div>
-                
+
                 {/* Face 2 - Description (white background, hidden by default) */}
                 <div className="flip-card-face flip-card-back">
                   <div className="flex flex-col items-center justify-center h-full p-6">
