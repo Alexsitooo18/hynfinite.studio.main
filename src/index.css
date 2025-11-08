@@ -1,0 +1,370 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Flip Card Styles */
+.flip-card-container {
+  perspective: 1000px;
+  height: 250px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: all 0.4s ease;
+}
+
+.flip-card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 1rem;
+  transition: all 0.4s ease;
+}
+
+.flip-card-front {
+  background: #1D1E22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transform: translateY(100px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.flip-card-front > div {
+  opacity: 0.2;
+  transition: opacity 0.5s ease;
+}
+
+.flip-card-container:hover .flip-card-front {
+  transform: translateY(0);
+  background: linear-gradient(135deg, #0072FF, #7A3EFF);
+  box-shadow:
+    inset 0 0 60px whitesmoke,
+    inset 20px 0 80px #0072FF,
+    inset -20px 0 80px #7A3EFF,
+    inset 20px 0 300px #0072FF,
+    inset -20px 0 300px #7A3EFF,
+    0 0 50px #fff,
+    -10px 0 80px #0072FF,
+    10px 0 80px #7A3EFF;
+}
+
+.flip-card-container:hover .flip-card-front > div {
+  opacity: 1 !important;
+}
+
+.flip-card-back {
+  background: whitesmoke;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  transform: translateY(-100px);
+  z-index: 1;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.flip-card-back > div {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+.flip-card-container:hover .flip-card-back {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.flip-card-container:hover .flip-card-back > div {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animated Border Button Styles */
+.center-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.animated-border-box, .animated-border-box-glow {
+  max-height: 50px;
+  max-width: 220px;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.animated-border-box-glow {
+  filter: blur(20px);
+  position: absolute;
+  pointer-events: none;
+}
+
+.animated-border-box:before, .animated-border-box-glow:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  width: 9999px;
+  height: 9999px;
+  background-repeat: no-repeat;
+  background-image: conic-gradient(rgba(0,0,0,0), #1976ed, rgba(0,0,0,0) 25%);
+  animation: rotate 4s linear infinite;
+}
+
+.animated-border-box:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 5px;
+  top: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  background: #292a2e;
+  border-radius: 7px;
+}
+
+.cta-text {
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.animated-border-box:hover .cta-text {
+  filter: brightness(1.2);
+}
+
+@keyframes rotate {
+  100% {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --primary: 240 10% 3.9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 10% 3.9%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 10% 3.9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+
+    --radius: 0.75rem;
+
+    /* Hynfinite Cosmic Brand Colors */
+    --cosmic-blue: 210 100% 50%;
+    --cosmic-violet: 258 85% 62%;
+    --stellar-cyan: 189 100% 50%;
+    --space-gray: 0 0% 18%;
+    --cosmic-white: 214 33% 97%;
+    --deep-space: 214 62% 14%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 50%), hsl(258 85% 62%));
+    --gradient-hero: linear-gradient(180deg, hsl(214 62% 14%) 0%, hsl(189 100% 50%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(210 100% 50%), hsl(189 100% 50%));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(240 10% 3.9% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(240 10% 3.9% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(240 10% 3.9% / 0.1);
+    --shadow-glow-blue: 0 0 30px hsl(210 100% 50% / 0.5);
+    --shadow-glow-cyan: 0 0 30px hsl(189 100% 50% / 0.5);
+    --shadow-glow-violet: 0 0 30px hsl(258 85% 62% / 0.5);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 10% 3.9%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    
+    /* Hynfinite Cosmic Brand Colors */
+    --cosmic-blue: 210 100% 50%;
+    --cosmic-violet: 258 85% 62%;
+    --stellar-cyan: 189 100% 50%;
+    --space-gray: 0 0% 18%;
+    --cosmic-white: 214 33% 97%;
+    --deep-space: 214 62% 14%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 50%), hsl(258 85% 62%));
+    --gradient-hero: linear-gradient(180deg, hsl(214 62% 14%) 0%, hsl(189 100% 50%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(210 100% 50%), hsl(189 100% 50%));
+    
+    /* Shadows */
+    --shadow-glow-blue: 0 0 30px hsl(210 100% 50% / 0.6);
+    --shadow-glow-cyan: 0 0 30px hsl(189 100% 50% / 0.6);
+    --shadow-glow-violet: 0 0 30px hsl(258 85% 62% / 0.6);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-cta {
+    background: var(--gradient-cta);
+  }
+  
+  .shadow-glow-blue {
+    box-shadow: var(--shadow-glow-blue);
+  }
+  
+  .shadow-glow-cyan {
+    box-shadow: var(--shadow-glow-cyan);
+  }
+  
+  .shadow-glow-violet {
+    box-shadow: var(--shadow-glow-violet);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+  
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
